@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medipally Shops</title>
+<meta name="description" content="Phone numbers, timings and rates of local shops and services in Medipally, Hyderabad 500098. Free to use.">
+<meta property="og:title" content="Medipally Shops"><meta property="og:description" content="Find who to call in Medipally: bakery, kirana, milk, tiffins, electrician, plumber and more.">
+<meta name="theme-color" content="#ffc818">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@500;700;800&family=Hind+Guntur:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1719);--ink:light-dark(#231a1c,#f6efe9);--soft:light-dark(#66585b,#bfb1ad);--line:light-dark(#e6dcd8,#3d3538);--field:light-dark(#fff,#262123);--sun:#ffc818;--sunink:#2a1a08;--red:light-dark(#c4182b,#ff8088);--redfill:#c4182b;--blue:light-dark(#14508f,#8fc0f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Hind Guntur",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Tammudu 2","Hind Guntur",sans-serif;margin:0;line-height:1.1}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.in{max-width:1000px;margin:auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sun);color:var(--sunink);padding:22px 0 0}
+header h1{font-size:clamp(34px,9vw,52px);font-weight:800}
+header p{margin:0 0 14px;font-weight:500}
+#q{width:100%;height:50px;border:2px solid var(--sunink);border-radius:8px;background:#fff;color:#231a1c;padding:0 14px}
+#q::placeholder{color:#6b5d55}
+header:has(.street[hidden]) .in{padding-bottom:18px}
+.street{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;padding:20px 0 0}
+@media(min-width:760px){.street{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:759px){.front:last-child:nth-child(3n+1){grid-column:2}}
+.front{border:0;padding:0;background:#fffdf6;color:var(--sunink);display:flex;flex-direction:column;border-radius:6px 6px 0 0;text-align:center;position:relative}
+.front .awn{height:26px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(90deg,var(--c) 0 14px,#fff 14px 28px);-webkit-mask:radial-gradient(circle at 7px 18px,#000 7px,#0000 7.5px) 0 0/14px 100%,linear-gradient(#000 0 0) 0 0/100% 18px no-repeat;mask:radial-gradient(circle at 7px 18px,#000 7px,#0000 7.5px) 0 0/14px 100%,linear-gradient(#000 0 0) 0 0/100% 18px no-repeat}
+.front svg{width:52px;height:46px;margin:2px auto 4px}
+.front b{background:var(--c);color:#fff;font:700 15px/1.15 "Baloo Tammudu 2",sans-serif;padding:7px 3px 5px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.front small{font:500 13px/1.3 "Hind Guntur",sans-serif}
+.front[aria-pressed=true]{outline:4px solid var(--sunink);outline-offset:1px;z-index:1}
+.road{height:12px;background:#4b4246}
+</style>
+<header>
+  <div class="in">
+    <h1>Medipally Shops</h1>
+    <p>Phone numbers, timings and rates of local shops and services</p>
+    <input id="q" type="search" placeholder="Search rice, cake, or a problem" aria-label="What do you need? Search by problem, service or shop" autocomplete="off">
+    <div class="street" id="street" role="group" aria-label="Choose a type of shop"></div>
+  </div>
+  <div class="road"></div>
+</header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:20px 0 6px}
+.bar h2{font-size:25px}
+.btn{border:2px solid var(--line);background:none;border-radius:8px;padding:0 14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:var(--ink);text-decoration:none}
+.btn.main{background:var(--redfill);border-color:var(--redfill);color:#fff}
+.btn.wa{background:#11683f;border-color:#11683f;color:#fff}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px}
+.shop{border-bottom:1px solid var(--line);padding:18px 0}
+.shop h3{font-size:22px;overflow-wrap:anywhere}
+.shop p{margin:3px 0;overflow-wrap:anywhere}
+.shop .meta{color:var(--soft)}
+.shop .offer{color:var(--red);font-weight:600}
+.shop .num{font-weight:600;font-size:18px}
+.rates{margin-top:8px}
+.rates summary{min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;color:var(--blue);cursor:pointer}
+.rates summary::after{content:"+";font-size:22px}.rates[open] summary::after{content:"\2212"}
+.rates dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px}
+.rates dt,.rates dd{margin:0;padding:6px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.rates dd{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.rates p{font-size:14px;color:var(--soft)}
+.shop .wait{color:var(--blue);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.empty{padding:20px 0 40px;max-width:52ch}
+.empty h3{font-size:22px;margin-bottom:6px}
+.helpus{display:flex;flex-wrap:wrap;gap:8px;padding-top:20px}.helpus p{flex-basis:100%;margin:0;color:var(--soft)}
+footer{color:var(--soft);font-size:14px;padding:26px 0 40px}
+</style>
+<style>
+.new{padding-top:22px}
+.new h2{font-size:25px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px 32px;padding-top:12px}
+.days h3{font-size:19px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:2px solid var(--line);border-radius:8px;background:none;padding:0 12px;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--sunink)}
+.chips span{color:var(--red);font-weight:600}
+.chips button[aria-pressed=true] span{color:inherit}
+.sos{margin:20px 0 0;padding:12px 0;border-block:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 24px}
+.sos a{color:var(--ink);min-height:44px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.sos b{color:var(--red);font-size:20px}
+#dl[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--sunink)}
+.right{display:flex;gap:8px;flex-wrap:wrap}
+#listtop{scroll-margin-top:8px}
+.need{margin:4px 0 0;font-weight:600}.need.now{color:var(--red);font-size:19px}.need a{color:inherit}
+</style>
+<main class="in">
+  <div class="bar" id="listtop"><h2 id="count" aria-live="polite">Shops</h2><div class="right"><button class="btn" id="dl" aria-pressed="false">Home delivery</button><button class="btn" id="all" hidden>Show all</button></div></div>
+  <p class="need" id="need" role="status" hidden></p>
+  <div id="list"></div>
+  <div class="empty" id="empty"><p>Loading shops…</p><noscript><p>Please turn on JavaScript to see the shops.</p></noscript></div>
+  <section class="new" id="new">
+    <h2>Other services in Medipally</h2>
+    <div class="days" id="days"></div>
+    <div class="sos"><a href="tel:112"><b>112</b>Any emergency</a><a href="tel:108"><b>108</b>Ambulance</a><a href="tel:1912"><b>1912</b>Electricity complaint</a></div>
+  </section>
+  <div class="helpus" id="helpus"></div>
+  <footer>Medipally Shops only shares contact details, with each owner's permission. It takes no orders or payments and makes no deliveries. Please confirm price, timing and delivery directly with the shop.</footer>
+</main>
+
+<script src="config.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+// id: [English, Telugu, colour, icon]
+const CATS={
+ bakery:['Bakery','బేకరీ','#a3421c','<path d="M8 30h36v8H8z" fill="#e8a24a"/><path d="M8 30q0-14 18-14t18 14z" fill="#fff0cf" stroke="#a3421c" stroke-width="2"/><path d="M26 16V7" stroke="#14508f" stroke-width="3"/><circle cx="26" cy="5" r="3" fill="#c4182b"/>'],
+ milk:['Milk','పాలు','#14508f','<path d="M20 4h12v8l5 8v19q0 3-3 3H18q-3 0-3-3V20l5-8z" fill="#fff" stroke="#14508f" stroke-width="2"/><path d="M15 24h22v10H15z" fill="#2b8fd6"/><path d="M19 4h14" stroke="#c4182b" stroke-width="5"/>'],
+ tiffin:['Tiffins','టిఫిన్స్','#1f6b3a','<ellipse cx="26" cy="33" rx="22" ry="8" fill="#b9c4c9"/><ellipse cx="18" cy="28" rx="10" ry="6" fill="#fff" stroke="#8a979d"/><ellipse cx="31" cy="24" rx="10" ry="6" fill="#fff" stroke="#8a979d"/><circle cx="38" cy="32" r="5" fill="#d9691e"/>'],
+ salon:['Salon','సెలూన్','#96245f','<path d="M15 6l18 26M37 6L19 32" stroke="#5a6a72" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="37" r="6" fill="none" stroke="#96245f" stroke-width="4"/><circle cx="37" cy="37" r="6" fill="none" stroke="#96245f" stroke-width="4"/>'],
+ medical:['Medical shop','మెడికల్ షాపు','#14508f','<rect x="15" y="14" width="22" height="28" rx="4" fill="#fff" stroke="#14508f" stroke-width="2"/><rect x="18" y="5" width="16" height="9" rx="2" fill="#14508f"/><path d="M26 21v14M19 28h14" stroke="#1f8a4c" stroke-width="5"/>'],
+ electrician:['Electrician','ఎలక్ట్రీషియన్','#8a5200','<path d="M26 4a14 14 0 0 0-8 25v5h16v-5a14 14 0 0 0-8-25z" fill="#ffd84a" stroke="#8a5200" stroke-width="2"/><path d="M19 38h14M21 42h10" stroke="#5a6a72" stroke-width="3"/>'],
+ plumber:['Plumber','ప్లంబర్','#0e6672','<path d="M6 16h24q10 0 10 12h-9q0-4-4-4H6z" fill="#9fb0b7" stroke="#4e6068" stroke-width="2"/><path d="M20 16V8M12 7h16" stroke="#c4182b" stroke-width="4"/><path d="M35 32q-5 8 0 10 5-2 0-10" fill="#2b8fd6"/>'],
+ kirana:['Kirana','కిరాణా','#1f6b3a','<path d="M12 16h28l-3 26H15z" fill="#e0b071"/><path d="M19 16q0-10 7-10t7 10" fill="none" stroke="#6b4517" stroke-width="3"/>'],
+ veg:['Vegetables, fruits','కూరగాయలు, పండ్లు','#3c6b12','<circle cx="17" cy="29" r="10" fill="#d8321f"/><path d="M30 40l6-24 8 2z" fill="#ee8420"/><path d="M36 16l2-10 3 11" stroke="#3c8a22" stroke-width="3" fill="none"/>'],
+ meat:['Meat, fish','మాంసం, చేపలు','#a81c2e','<ellipse cx="22" cy="25" rx="16" ry="9" fill="#7fa6b8"/><path d="M36 25l10-8v16z" fill="#7fa6b8"/><circle cx="13" cy="23" r="2"/>'],
+ clothes:['Clothes, footwear','బట్టలు, చెప్పులు','#6a2a8a','<path d="M18 7L6 15l5 8 5-3v21h20V20l5 3 5-8-12-8q-8 7-16 0z" fill="#c79be0" stroke="#6a2a8a" stroke-width="2"/>'],
+ tailor:['Tailor','టైలర్','#96245f','<rect x="17" y="10" width="18" height="28" fill="#e0567f"/><path d="M13 8h26M13 40h26" stroke="#8a5a2a" stroke-width="5"/><path d="M17 18h18M17 25h18M17 32h18" stroke="#96245f" stroke-width="2"/>'],
+ mobile:['Mobile, electronics','మొబైల్','#14508f','<rect x="16" y="4" width="20" height="38" rx="4" fill="#26323a"/><rect x="19" y="9" width="14" height="26" fill="#8fd0ff"/>'],
+ repair:['Vehicle repair','వాహన రిపేర్','#4b4246','<circle cx="13" cy="32" r="8" fill="none" stroke="#26323a" stroke-width="4"/><circle cx="39" cy="32" r="8" fill="none" stroke="#26323a" stroke-width="4"/><path d="M13 32l9-14h12l5 14M34 18l4-6" fill="none" stroke="#c4182b" stroke-width="4"/>'],
+ water:['Water cans','వాటర్ క్యాన్లు','#14508f','<path d="M20 4h12v6l6 6v24q0 3-3 3H17q-3 0-3-3V16l6-6z" fill="#9ed4f5" stroke="#14508f" stroke-width="2"/><path d="M14 26h24" stroke="#14508f" stroke-width="2"/>'],
+ gas:['Gas cylinder','గ్యాస్ సిలిండర్','#a81c2e','<rect x="14" y="14" width="24" height="28" rx="9" fill="#d8321f"/><path d="M20 14V6h12v8M26 6v8" fill="none" stroke="#5a6a72" stroke-width="3"/>'],
+ internet:['Internet, cable','ఇంటర్నెట్','#6a2a8a','<path d="M8 20q18-16 36 0M14 27q12-10 24 0M20 34q6-5 12 0" fill="none" stroke="#6a2a8a" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="40" r="3" fill="#6a2a8a"/>'],
+ help:['House help, cook','ఇంటి పని, వంట','#1f6b3a','<path d="M32 4L22 24" stroke="#8a5a2a" stroke-width="4"/><path d="M15 22l14 6-4 14H8z" fill="#e8b84a" stroke="#8a5a2a" stroke-width="2"/>'],
+ clinic:['Clinic, hospital','ఆసుపత్రి','#0e6672','<path d="M10 12h32v30H10z" fill="#fff" stroke="#0e6672" stroke-width="2"/><path d="M26 17v14M19 24h14" stroke="#c4182b" stroke-width="5"/><path d="M22 35h8v7h-8z" fill="#0e6672"/>'],
+ school:['Schools, tuition','స్కూళ్లు, ట్యూషన్','#8a5200','<path d="M6 12q12-4 20 3 8-7 20-3v26q-12-4-20 3-8-7-20-3z" fill="#fff" stroke="#8a5200" stroke-width="2"/><path d="M26 15v26" stroke="#8a5200" stroke-width="2"/>'],
+ laundry:['Laundry, ironing','లాండ్రీ, ఇస్త్రీ','#14508f','<path d="M6 36h40q-2-18-18-18H16v6h10q-16 0-20 12z" fill="#7fb0dc" stroke="#14508f" stroke-width="2"/>'],
+ appliance:['AC, appliance repair','ఏసీ, ఫ్రిజ్ రిపేర్','#4b4246','<rect x="5" y="10" width="42" height="16" rx="3" fill="#fff" stroke="#4b4246" stroke-width="2"/><path d="M10 21h32M15 31v8M26 31v8M37 31v8" stroke="#2b8fd6" stroke-width="3"/>'],
+ other:['Other','ఇతర','#4b4246','<path d="M8 20h36v22H8z" fill="#e0b071"/><path d="M5 20l5-12h32l5 12z" fill="#c4182b"/><path d="M21 28h10v14H21z" fill="#6b4517"/>']
+};
+const START=['bakery','kirana','milk','tiffin','salon','electrician','plumber'];
+const DAYS=[['Food and daily needs',['veg','meat','water','gas']],['Repairs and home',['internet','help','appliance','repair','mobile']],['Health, school, personal',['medical','clinic','school','laundry','tailor','clothes']]];
+// Everyday problems, in English and Telugu, and who solves them.
+const NEEDS={
+ electrician:'electrician,electric,current,power,fan,light,lights,bulb,switch,wiring,socket,plug,fuse,mcb,short circuit,inverter,కరెంట్,ఫ్యాన్,లైట్,ఎలక్ట్రీషియన్',
+ plumber:'plumber,plumbing,tap,leak,leaking,leakage,pipe,drain,drainage,toilet,flush,sink,blocked,motor,water tank,no water,నల్లా,పైపు,లీక్,ప్లంబర్',
+ appliance:'ac,a/c,fridge,refrigerator,washing machine,geyser,cooler,microwave,mixer,grinder,tv repair,water purifier,ro,ఏసీ,ఫ్రిజ్,వాషింగ్ మెషిన్,గీజర్',
+ water:'water can,water cans,drinking water,mineral water,bubble,వాటర్ క్యాన్,తాగే నీళ్లు',
+ gas:'gas,cylinder,lpg,stove,indane,bharat gas,hp gas,గ్యాస్,సిలిండర్',
+ internet:'internet,wifi,wi-fi,broadband,cable,dish,fiber,fibre,వైఫై,ఇంటర్నెట్',
+ help:'maid,house help,cook,cleaning,cleaner,servant,nanny,పనిమనిషి,వంట మనిషి',
+ tiffin:'tiffin,tiffins,food,eat,hungry,breakfast,lunch,dinner,idli,dosa,meals,mess,restaurant,hotel,tea,curry,biryani,టిఫిన్,భోజనం,ఇడ్లీ,దోశ',
+ bakery:'bakery,cake,birthday,bread,sweets,puffs,biscuits,కేక్,స్వీట్స్,బేకరీ',
+ kirana:'kirana,grocery,groceries,rice,dal,oil,provisions,supermarket,కిరాణా,బియ్యం,పప్పు',
+ veg:'vegetable,vegetables,fruit,fruits,కూరగాయలు,పండ్లు',
+ milk:'milk,curd,paneer,ghee,butter,buttermilk,dairy,పాలు,పెరుగు,నెయ్యి,పనీర్',
+ meat:'chicken,mutton,fish,meat,eggs,prawns,చికెన్,మటన్,చేపలు',
+ medical:'medicine,medicines,medical,pharmacy,tablet,tablets,chemist,మందులు,మెడికల్',
+ clinic:'doctor,fever,clinic,hospital,dentist,tooth,toothache,cold,cough,pain,checkup,blood test,vaccination,డాక్టర్,జ్వరం,ఆసుపత్రి,పంటి నొప్పి',
+ school:'school,tuition,coaching,classes,play school,college,స్కూల్,ట్యూషన్',
+ laundry:'laundry,ironing,iron,dry cleaning,washing clothes,ఇస్త్రీ,లాండ్రీ',
+ salon:'salon,haircut,hair,shave,parlour,parlor,beauty,facial,mehndi,కటింగ్,సెలూన్',
+ tailor:'tailor,stitching,stitch,blouse,alteration,zip,టైలర్,కుట్టు,బ్లౌజ్',
+ clothes:'clothes,dress,saree,shirt,shoes,chappal,slippers,footwear,బట్టలు,చీర,చెప్పులు',
+ mobile:'phone,mobile,screen,recharge,charger,sim,laptop,మొబైల్,ఫోన్,రీఛార్జ్',
+ repair:'puncture,puncher,bike,car,scooter,tyre,mechanic,vehicle,petrol,పంక్చర్,బైక్,మెకానిక్'
+};
+const NOW='accident,chest pain,heart attack,unconscious,not breathing,heavy bleeding,snake bite,fire,gas leak,gas leaking,gas smell,electric shock,ప్రమాదం,గుండె నొప్పి,పాము కాటు,మంటలు'.split(',');
+const words=q=>' '+q.replace(/[?!.,]/g,' ').replace(/\s+/g,' ')+' ';
+const isIn=(q,k)=>words(q).includes(' '+k+' ');
+function needs(q){
+  if(q.length<2)return[];
+  let f=Object.keys(NEEDS).filter(k=>NEEDS[k].split(',').some(w=>isIn(q,w)));
+  if(!f.length&&q.length>2)f=Object.keys(NEEDS).filter(k=>NEEDS[k].split(',').some(w=>w.startsWith(q)));
+  if(f.includes('appliance')||isIn(q,'water can'))f=f.filter(k=>k!=='electrician'&&k!=='plumber');
+  return f;
+}
+let onlyDel=false;const openRates=new Set();
+const CFG=window.CONFIG||{};
+let shops=[],cat='',loaded=false;
+const toList=()=>$('listtop').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const s=v=>typeof v==='string'?v:'';
+const catOf=x=>Object.hasOwn(CATS,x.cat)?x.cat:'other';
+
+const rank=x=>{const i=START.indexOf(catOf(x));return i<0?99:i};
+function street(){
+  const n=k=>shops.filter(x=>catOf(x)===k).length;
+  $('days').innerHTML=DAYS.map(([t,ks])=>`<div><h3>${t}</h3><div class="chips">${ks.map(k=>`<button data-k="${k}" aria-pressed="${k===cat}">${CATS[k][0]}${n(k)?` <span>${n(k)}</span>`:''}</button>`).join('')}</div></div>`).join('');
+  $('street').innerHTML=START.map(k=>{const [en,te,c,svg]=CATS[k];
+    return `<button class="front" data-k="${k}" aria-pressed="${k===cat}" style="--c:${c}"><span class="awn"></span><svg viewBox="0 0 52 46" aria-hidden="true">${svg}</svg><b>${en}<small lang="te">${te}</small></b></button>`}).join('');
+}
+const t12=t=>{const [h,m]=t.split(':').map(Number);return `${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'am':'pm'}`};
+function hours(x){
+  const o=s(x.open),c=s(x.close);if(!/^\d\d:\d\d$/.test(o)||!/^\d\d:\d\d$/.test(c))return'';
+  const d=new Date(),n=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  const on=o===c||(o<c?n>=o&&n<c:n>=o||n<c);
+  return `${on?'Open now':'Closed now'}, ${t12(o)} to ${t12(c)}`;
+}
+function link(txt,href,cls){const a=el('a','btn '+(cls||''),txt);a.href=href;if(href.startsWith('https'))a.target='_blank',a.rel='noopener';return a}
+// Owners answer with one digit, so no typing is needed.
+const ask=()=>'నమస్తే! Medipally Shops లో మీ నంబర్ చూశాను. మీరు ఇప్పుడు అందుబాటులో ఉన్నారా?\n1 = అవును\n2 = కాదు\n\nHi, I found your number on Medipally Shops. Are you available now?\nReply 1 = Yes, 2 = No\n\nI need: ';
+// "Haircut: 100" or "Haircut 100" gives [item, price].
+function rates(x){
+  return s(x.rates).split(/\n|;/).map(l=>{const m=l.trim().match(/^(.+?)\s*[:=]\s*(\S.*)$/)||l.trim().match(/^(.+?)[\s-]+((?:₹|rs\.?)?\s*\d[\d,.]*(?:\/-)?)$/i);
+    if(!m)return null;const v=m[2].trim();return[m[1],/^\d[\d,.]*$/.test(v)?'₹'+v:v]}).filter(Boolean);
+}
+// Counts taps only if a GoatCounter code is set in config.js.
+const tap=(kind,x)=>{try{window.goatcounter?.count?.({path:kind+'/'+s(x.name),title:kind+' '+s(x.name),event:true})}catch{}};
+function card(x){
+  const a=el('article','shop'),k=CATS[catOf(x)];
+  a.append(el('h3','',s(x.name)));
+  a.append(el('p','meta',[k[0],s(x.street)].filter(Boolean).join(', ')));
+  if(s(x.offer))a.append(el('p','offer',x.offer));
+  const h=[hours(x),x.delivery===true?'Shop offers home delivery':''].filter(Boolean).join('. ');if(h)a.append(el('p','',h));
+  const p=s(x.phone).replace(/\D/g,''),acts=el('div','acts');
+  if(p.length===10){
+    a.append(el('p','num',p.slice(0,5)+' '+p.slice(5)));
+    const cl=link('Call','tel:+91'+p,'main');cl.onclick=()=>tap('call',x);acts.append(cl);
+    if(x.whatsapp===true){const w=link('WhatsApp','https://wa.me/91'+p+'?text='+encodeURIComponent(ask()),'wa');w.onclick=()=>tap('whatsapp',x);acts.append(w)}
+    const c=el('button','btn','Copy number');c.onclick=async()=>{try{await navigator.clipboard.writeText(p);c.textContent='Copied'}catch{c.textContent='Press and hold the number'}setTimeout(()=>c.textContent='Copy number',1800)};acts.append(c);
+  }
+  if(s(x.map).startsWith('https://'))acts.append(link('Directions',x.map));
+  a.append(acts);
+  const rt=rates(x);
+  if(rt.length){
+    const d=el('details','rates');d.open=openRates.has(x.id);d.ontoggle=()=>d.open?openRates.add(x.id):openRates.delete(x.id);
+    const dl=el('dl');for(const [i,v] of rt)dl.append(el('dt','',i),el('dd','',v));
+    const on=/^\d{4}-\d\d-\d\d$/.test(s(x.ratesOn))?new Date(x.ratesOn+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
+    d.append(el('summary','','See rates'),dl,el('p','',(on?'Rates given by the shop, updated '+on+'. ':'Rates given by the shop. ')+'Confirm the final price before you buy or book.'));
+    a.append(d);
+  }
+  return a;
+}
+function draw(){
+  street();
+  const q=$('q').value.trim().toLowerCase();
+  const all=shops;
+  const want=needs(q),urgent=NOW.some(w=>isIn(q,w));
+  const hit=all.filter(x=>(!onlyDel||x.delivery===true)&&(!cat||catOf(x)===cat)&&(!q||want.includes(catOf(x))||[x.name,x.street,x.offer,x.rates,...CATS[catOf(x)].slice(0,2)].map(s).join(' ').toLowerCase().includes(q))).sort((a,b)=>rank(a)-rank(b)||(b.delivery===true)-(a.delivery===true)||s(a.name).localeCompare(s(b.name)));
+  $('list').replaceChildren(...hit.map(card));
+  const nd=$('need');nd.hidden=!urgent&&!want.length;nd.className=urgent?'need now':'need';
+  if(urgent){const a=el('a','','Call 112 now');a.href='tel:112';const b=el('a','','108 for an ambulance');b.href='tel:108';nd.replaceChildren('This may be an emergency. ',a,', or ',b,'.')}
+  else if(want.length)nd.textContent='You may need: '+want.map(k=>CATS[k][0]).join(' or ');
+  $('street').hidden=$('new').hidden=!!q;$('all').hidden=!cat&&!q&&!onlyDel;
+  if(!loaded)return;
+  $('count').textContent=(cat?CATS[cat][0]+': ':'')+hit.length+(hit.length===1?' shop':' shops');
+  const e=$('empty');e.hidden=hit.length>0;
+  if(!hit.length){
+    const none=!all.length;
+    e.replaceChildren(el('h3','',onlyDel&&!none?'No shop with home delivery here yet':none&&!cat?'The first shops are on their way':cat&&!q?CATS[cat][0]+': none listed yet':want.length?'None listed yet':'No shop found'),
+      el('p','',none?'Please check again soon.':want.length&&!cat?'We are still adding contacts for this. Please check again soon.':'Try another word, or press Show all.'));
+  }
+}
+function fail(t){loaded=true;$('count').textContent='Shops';$('empty').hidden=false;$('empty').replaceChildren(el('h3','','Shops could not be loaded'),el('p','',t))}
+
+$('street').onclick=e=>{const b=e.target.closest('.front');if(!b)return;const k=b.dataset.k;cat=cat===k?'':k;draw();$('street').querySelector(`[data-k=${k}]`)?.focus({preventScroll:true});if(cat)toList()};
+$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;cat=cat===k?'':k;$('q').value='';draw();$('days').querySelector(`[data-k=${k}]`)?.focus({preventScroll:true});if(cat)toList()};
+$('all').onclick=()=>{cat='';onlyDel=false;$('dl').setAttribute('aria-pressed','false');$('q').value='';draw();$('q').focus({preventScroll:true})};
+$('dl').onclick=()=>{onlyDel=!onlyDel;$('dl').setAttribute('aria-pressed',onlyDel);draw()};
+$('q').oninput=()=>{cat='';draw()};
+// Reads the shop list from a Google Sheet (if set in config.js) or from shops.csv.
+function parseCSV(t){
+  const out=[];let row=[],v='',inQ=false;t=t.replace(/^\uFEFF/,'');
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(inQ){if(c==='"'){if(t[i+1]==='"'){v+='"';i++}else inQ=false}else v+=c}
+    else if(c==='"')inQ=true;else if(c===','){row.push(v);v=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(v);out.push(row);row=[];v=''}
+    else v+=c}
+  if(v||row.length){row.push(v);out.push(row)}
+  return out;
+}
+const yes=v=>/^(yes|y|true|1|అవును)$/i.test(v);
+function clock(v){const m=v.trim().match(/^(\d{1,2})(?:[:.](\d\d))?(?::\d\d)?\s*(am|pm)?$/i);if(!m)return'';let h=+m[1];const pm=(m[3]||'').toLowerCase();
+  if(pm)h=h%12+(pm==='pm'?12:0);const mm=m[2]||'00';return h>23||+mm>59?'':String(h).padStart(2,'0')+':'+mm}
+function phone(v){let p=v.replace(/\D/g,'');if(p.length===12&&p.startsWith('91'))p=p.slice(2);if(p.length===11&&p[0]==='0')p=p.slice(1);return p}
+function type(v){const t=v.trim().toLowerCase();if(!t)return'other';if(Object.hasOwn(CATS,t))return t;
+  return Object.keys(CATS).find(k=>CATS[k].slice(0,2).some(n=>n.toLowerCase()===t))||needs(t)[0]||'other'}
+function toShops(text){
+  const [head=[],...body]=parseCSV(text),key=head.map(c=>c.trim().toLowerCase().replace(/[^a-z]+/g,'_').replace(/^_|_$/g,''));
+  if(!key.includes('name')||!key.includes('owner_ok'))throw Error('columns');
+  return body.map((r,i)=>{const g=k=>(r[key.indexOf(k)]??'').trim();
+    return{id:'s'+i,name:g('name'),cat:type(g('type')),phone:phone(g('phone')),whatsapp:yes(g('whatsapp')),street:g('street'),open:clock(g('opens')),close:clock(g('closes')),offer:g('offer'),rates:g('rates'),ratesOn:g('rates_updated'),delivery:yes(g('delivery')),map:g('map'),ok:yes(g('owner_ok'))}})
+    .filter(x=>x.ok&&x.name);
+}
+async function load(){
+  const urls=[CFG.SHEET_URL,'shops.csv'].filter(Boolean);
+  for(const u of urls){
+    try{const c=new AbortController(),t=setTimeout(()=>c.abort(),10000),q=await fetch(u,{signal:c.signal,cache:'no-cache'});const x=q.ok?await q.text():'';clearTimeout(t);if(!q.ok)continue;shops=toShops(x);loaded=true;return draw()}catch(e){console.warn('Shop list not read from',u,e)}
+  }
+  fail('Check your internet and open this page again.');
+}
+// Suggest and report buttons appear once a WhatsApp number is set in config.js.
+const own=phone(String(CFG.OWNER_WHATSAPP||''));
+if(own.length===10){const wa=t=>'https://wa.me/91'+own+'?text='+encodeURIComponent(t);
+  $('helpus').append(el('p','','Help keep this list correct'),link('Suggest a shop',wa('Hi, please add this shop to Medipally Shops.\nShop name: \nPhone: \nStreet: ')),link('Report a wrong number',wa('Hi, a detail on Medipally Shops is wrong.\nShop name: \nWhat is wrong: ')))}
+if(CFG.GOATCOUNTER){const g=el('script');g.async=true;g.dataset.goatcounter='https://'+CFG.GOATCOUNTER+'.goatcounter.com/count';g.src='https://gc.zgo.at/count.js';document.body.append(g)}
+// Home screen shortcut
+const alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+let prompt=null;const inst=el('button','btn','Add to home screen');inst.hidden=true;$('helpus').append(inst);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;inst.hidden=false});
+addEventListener('appinstalled',()=>inst.hidden=true);
+if(!alone&&/iphone|ipad/i.test(navigator.userAgent))inst.hidden=false;
+inst.onclick=async()=>{if(prompt){prompt.prompt();prompt=null;inst.hidden=true}else inst.replaceWith(el('p','','On iPhone: tap the Share button in your browser, then “Add to Home Screen”.'))};
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+draw();load();
+}
+</script>
+</body>
+</html>

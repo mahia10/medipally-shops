@@ -1,2 +1,72 @@
-# medipally-shops
-This is going to solve every one needs will tell which kind of services available near by you and provides that information
+# Medipally Shops
+
+Medipally Shops helps people find which services are available near them, and who to call. It is for everyone in Medipally, Hyderabad 500098, and especially for newcomers.
+
+**Website:** https://mahia10.github.io/medipally-shops/ (opens after step 1 below)
+
+It is free and for information only. It takes no orders or payments and makes no deliveries. Customers and shops deal with each other directly.
+
+## What it does
+
+- Lists local shops and services with phone number, street, timings, rates and offers
+- Finds the right service from a problem, such as "fan not working" or "tap is leaking"
+- Has Call, WhatsApp, Copy number and Directions buttons
+- Shows shop types in English and Telugu
+- Can be added to a phone's home screen, and shows the last saved list when offline
+
+## Next steps
+
+- [ ] **1. Turn on the website.** In this repo, open **Settings > Pages**. Under Branch choose `main` and `/ (root)`, then **Save**. Wait a few minutes and open the website link above.
+- [ ] **2. Connect a Google Sheet** so shops can be added from a phone (see below).
+- [ ] **3. Add the first shops** after each owner agrees: 1 bakery, 2 kirana, 1 milk, 1 tiffin centre, 1 salon, 1 electrician, 2 plumbers.
+- [ ] **4. Test on a real phone.** Try Call, WhatsApp, Directions and Add to home screen.
+- [ ] **5. Set a WhatsApp number** in `config.js` for "Suggest a shop" and "Report a wrong number". Everyone can see this number, so do not use a personal one.
+- [ ] **6. Count visits.** Make a free account at goatcounter.com and put its code in `config.js`.
+- [ ] **7. Share the link** in apartment groups, and with house brokers and watchmen.
+- [ ] **8. At about 10 shops:** buy a domain name and print QR codes.
+- [ ] **9. At about 500 regular users:** consider a Play Store app made from this website.
+
+## Add shops with a Google Sheet
+
+1. Make a new Google Sheet, then **File > Import** and upload `shops.csv` from this repo.
+2. Fill in one row for each shop.
+3. **File > Share > Publish to web**. Choose the sheet, choose **Comma-separated values (.csv)**, and press **Publish**.
+4. Copy the link. In this repo open `config.js`, press the pencil, paste the link between the quotes after `SHEET_URL:`, and commit.
+
+Changes in the Sheet reach the website within several minutes. If the Sheet cannot be read, the website uses `shops.csv` from this repo.
+
+> **Everyone can read a published Sheet and this repo, including rows the website hides.** Add a shop only after its owner agrees. Keep private notes somewhere else.
+
+## Columns
+
+| Column | What to write |
+|---|---|
+| `name` | Shop name |
+| `type` | One of the types below |
+| `phone` | 10 digits |
+| `whatsapp` | Yes or No |
+| `street` | Street or landmark |
+| `opens`, `closes` | 7:00 am, 9:30 pm |
+| `offer` | Known for, or today's offer |
+| `rates` | `Haircut: 100; Shave: 50` |
+| `rates_updated` | 2026-12-25 |
+| `delivery` | Yes, if the shop itself delivers |
+| `map` | Google Maps link starting with `https://` |
+| `owner_ok` | **Yes** shows the shop. Anything else hides it |
+
+**Types:** bakery, kirana, milk, tiffin, salon, electrician, plumber, veg, meat, water, gas, internet, help, appliance, repair, mobile, medical, clinic, school, laundry, tailor, clothes, other
+
+## Keep it correct
+
+- Recheck every number once a month, and kirana rates every week.
+- Remove a shop the same day if its owner asks.
+- Each owner sets their own rates. The website only shows them.
+
+## Files
+
+| File | Use |
+|---|---|
+| `index.html` | The website |
+| `config.js` | Settings: Google Sheet link, WhatsApp number, visit counter |
+| `shops.csv` | Shop list, used when no Google Sheet is connected |
+| `manifest.webmanifest`, `sw.js`, `icon-*.png` | Home screen shortcut and offline use |
