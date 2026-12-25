@@ -1,0 +1,78 @@
+rules_version = '2';
+// Paste this into Firebase: Firestore Database > Rules.
+// Replace ADMIN_EMAIL with the admin's own Gmail address, only there.
+// Do not save the real address in this public file.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // The address comes from Google after sign-in, so nobody can type in someone else's.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.get('email', '') == 'ADMIN_EMAIL'
+        && request.auth.token.get('email_verified', false) == true;
+    }
+
+    // The co-admin and the team member, approved by the admin.
+    function role() {
+      return get(/databases/$(database)/documents/access/members)
+        .data.people.get(request.auth.uid, {'role': ''}).role;
+    }
+    function isMember() {
+      return isAdmin() || (request.auth != null && role() in ['coadmin', 'team']);
+    }
+    function canDelete() {
+      return isAdmin() || (request.auth != null && role() == 'coadmin');
+    }
+
+    function validShop(d) {
+      return d.keys().hasOnly(['name', 'cat', 'phone', 'whatsapp', 'street', 'open', 'close',
+                               'offer', 'rates', 'ratesOn', 'delivery', 'map'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 80
+        && d.cat is string && d.cat.size() <= 20
+        && d.phone is string && d.phone.matches('[0-9]{10}')
+        && d.street is string && d.street.size() <= 120
+        && d.offer is string && d.offer.size() <= 140
+        && d.rates is string && d.rates.size() <= 2000
+        && d.map is string && d.map.size() <= 500 && (d.map == '' || d.map.matches('https://.*'));
+    }
+
+    // Shops on the website: everyone can read, only the 3 members can write.
+    match /shops/{id} {
+      allow read: if true;
+      allow create, update: if isMember() && validShop(request.resource.data);
+      // A team member can hide a shop (move it to drafts) but not delete it for good.
+      allow delete: if canDelete()
+        || (isMember() && existsAfter(/databases/$(database)/documents/drafts/$(id)));
+    }
+
+    // Hidden shops: only the 3 members can see them.
+    match /drafts/{id} {
+      allow read: if isMember();
+      allow create, update: if isMember() && validShop(request.resource.data);
+      allow delete: if canDelete()
+        || (isMember() && existsAfter(/databases/$(database)/documents/shops/$(id)));
+    }
+
+    // Who has access: only the admin can change it, with at most 2 other people.
+    match /access/members {
+      allow get: if isMember();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['people'])
+        && request.resource.data.people is map
+        && request.resource.data.people.size() <= 2;
+    }
+
+    // Anyone signed in can ask for access, once. Only the admin sees all requests.
+    match /requests/{uid} {
+      allow get: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'email'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40
+        && request.resource.data.phone is string && request.resource.data.phone.matches('[0-9]{10}')
+        && request.resource.data.email == request.auth.token.email;
+      allow delete: if request.auth != null && (request.auth.uid == uid || isAdmin());
+    }
+  }
+}

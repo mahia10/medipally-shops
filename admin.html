@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Members - Medipally Shops</title>
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@700;800&family=Hind+Guntur:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1719);--ink:light-dark(#231a1c,#f6efe9);--soft:light-dark(#66585b,#bfb1ad);--line:light-dark(#e6dcd8,#3d3538);--field:light-dark(#fff,#262123);--red:light-dark(#c4182b,#ff8088);--blue:light-dark(#14508f,#8fc0f5)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Hind Guntur",system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo Tammudu 2","Hind Guntur",sans-serif;line-height:1.1;margin:0}
+header{background:#ffc818;color:#2a1a08;padding:20px 0 14px;border-bottom:12px solid #4b4246}
+header h1{font-size:32px}header a{color:inherit}
+.in{max-width:680px;margin:auto;padding-inline:16px}
+section{padding:22px 0;border-bottom:1px solid var(--line)}
+h2{font-size:25px;margin-bottom:12px}h3{font-size:20px;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;border:2px solid var(--line);border-radius:8px;background:none;padding:0 14px;font-weight:600;cursor:pointer}
+.main{background:#c4182b;border-color:#c4182b;color:#fff}.btn:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+form{display:grid;gap:14px}label{display:grid;gap:4px;font-weight:600}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:48px;border:1px solid var(--soft);border-radius:8px;background:var(--field);padding:8px 12px;font-weight:400}
+textarea{min-height:130px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:24px;height:24px;flex:none;accent-color:#c4182b}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.hint{color:var(--soft);font-weight:400;font-size:14px;margin:0}
+.msg{color:var(--red);font-weight:600;margin:0}.good{color:var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:12px 0}.row p{margin:0}
+.person{display:grid;gap:10px;border-top:1px solid var(--line);padding:14px 0}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Medipally Shops members</h1><a href="./">Back to the website</a></div></header>
+<main class="in">
+  <p class="msg" id="msg" role="status"></p>
+
+  <section id="login" hidden>
+    <h2>Members only</h2>
+    <p>Sign in with your Google account. If you are new, you can then ask the admin for access.</p>
+    <div class="acts"><button class="btn main" id="google">Sign in with Google</button></div>
+    <p class="hint" style="margin-top:10px">If the sign-in window does not open, open this page in Chrome or Safari and not inside WhatsApp.</p>
+  </section>
+
+  <section id="ask" hidden>
+    <h2>Ask for access</h2>
+    <form id="fask"><label>Your name<input id="aname" maxlength="40" autocomplete="name"></label>
+      <label>Mobile number<input id="aphone" type="tel" inputmode="tel" maxlength="16" autocomplete="tel-national"></label>
+      <p class="hint">Only the admin sees these. The admin will call you to check, and then approve.</p>
+      <div class="acts"><button class="btn main" id="asend">Send request</button></div></form>
+    <div id="wait" hidden><p>Your request is waiting for the admin.</p><div class="acts"><button class="btn main" id="check">Check again</button><button class="btn" id="undo">Cancel request</button></div></div>
+  </section>
+
+  <section id="who" hidden><div class="acts" style="align-items:center;justify-content:space-between"><span id="me"></span><button class="btn" id="out">Sign out</button></div></section>
+
+  <section id="edit" hidden>
+    <h2 id="et">Add a shop</h2>
+    <form id="form" novalidate>
+      <label>Shop name<input id="fname" maxlength="80" autocomplete="off"></label>
+      <label>Type of shop<select id="fcat"></select></label>
+      <label>Phone number<input id="fphone" type="tel" inputmode="tel" maxlength="18" autocomplete="off"></label>
+      <label class="chk"><input id="fwhatsapp" type="checkbox">This number is on WhatsApp</label>
+      <label>Street or landmark<input id="fstreet" maxlength="120" autocomplete="off"></label>
+      <div class="two"><label>Opens<input id="fopen" type="time"></label><label>Closes<input id="fclose" type="time"></label></div>
+      <label>Known for, or today's offer<input id="foffer" maxlength="140" autocomplete="off"></label>
+      <label>Rates, one on each line<span class="hint">Write the item, a colon, then the price. Lines with no price are not shown.</span><textarea id="frates" maxlength="2000" placeholder="Haircut: 100"></textarea></label>
+      <div class="acts"><button class="btn" id="tpl" type="button">Fill in common items</button></div>
+      <label>Google Maps link<input id="fmap" type="url" maxlength="500" placeholder="https://" autocomplete="off"></label>
+      <label class="chk"><input id="fdelivery" type="checkbox">Shop offers home delivery</label>
+      <label class="chk"><input id="fok" type="checkbox"><span>Owner agreed to be listed<br><span class="hint">Without this, only members can see the shop.</span></span></label>
+      <p class="msg" id="emsg" role="alert"></p>
+      <div class="acts"><button class="btn main" id="save">Save shop</button><button class="btn" type="button" id="cancel">Cancel</button><button class="btn" type="button" id="del">Delete</button></div>
+    </form>
+  </section>
+
+  <section id="shops" hidden><div class="acts" style="justify-content:space-between"><h2 id="sc">Shops</h2><button class="btn main" id="add">Add a shop</button></div><div id="list"></div></section>
+
+  <section id="access" hidden>
+    <h2>Who can add shops</h2>
+    <p class="hint">You are the admin. Up to 2 other people can have access: one co-admin and one team member. When you remove or replace someone, they lose access at once.</p>
+    <div id="people"></div>
+    <h3 style="margin-top:18px">Requests</h3>
+    <p class="hint">Call the number before you approve, to be sure who it is.</p>
+    <div id="reqs"></div>
+    <div class="acts"><button class="btn" id="reload">Check for new requests</button></div>
+    <p class="msg" id="amsg" role="status"></p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script type="module">
+const $=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const say=(t,good)=>{$('msg').textContent=t;$('msg').classList.toggle('good',!!good)};
+const TYPES={bakery:'Bakery',kirana:'Kirana',milk:'Milk',tiffin:'Tiffins',salon:'Salon',electrician:'Electrician',plumber:'Plumber',veg:'Vegetables, fruits',meat:'Meat, fish',water:'Water cans',gas:'Gas cylinder',internet:'Internet, cable',help:'House help, cook',appliance:'AC, appliance repair',repair:'Vehicle repair',mobile:'Mobile, electronics',medical:'Medical shop',clinic:'Clinic, hospital',school:'Schools, tuition',laundry:'Laundry, ironing',tailor:'Tailor',clothes:'Clothes, footwear',other:'Other'};
+const TPL={bakery:['Cake half kg','Cake 1 kg','Egg puff','Veg puff','Bread','Biscuits 250 g','Delivery charge'],
+ kirana:['Rice (Sona Masoori) 1 kg','Toor dal 1 kg','Sunflower oil 1 litre','Atta 5 kg','Sugar 1 kg','Salt 1 kg','Tea powder 250 g','Eggs 12','Minimum order for delivery','Delivery charge'],
+ milk:['Milk 500 ml','Milk 1 litre','Curd 500 g','Paneer 200 g','Ghee 500 ml','Monthly home delivery charge'],
+ tiffin:['Idli plate','Vada plate','Plain dosa','Masala dosa','Puri plate','Upma','Tea'],
+ salon:['Haircut, men','Haircut, women','Haircut, child','Shave','Beard trim','Hair colour','Facial'],
+ electrician:['Visit charge','Fan repair','Fan fitting','Light fitting','Switch or socket change'],
+ plumber:['Visit charge','Tap change','Leak repair','Flush tank repair','Blocked drain cleaning','Motor fitting']};
+const ROLE={admin:'Admin',coadmin:'Co-admin',team:'Team member'};
+const FIELDS=['name','cat','phone','whatsapp','street','open','close','offer','rates','delivery','map'];
+for(const[k,v]of Object.entries(TYPES)){const o=el('option','',v);o.value=k;$('fcat').append(o)}
+const ten=v=>{let p=v.replace(/\D/g,'');if(p.length===12&&p.startsWith('91'))p=p.slice(2);if(p.length===11&&p[0]==='0')p=p.slice(1);return p.length===10?p:''};
+const nice=p=>p.replace(/^\+91/,'').replace(/^(\d{5})(\d{5})$/,'$1 $2');
+const show=(...on)=>['login','ask','who','edit','shops','access'].forEach(i=>$(i).hidden=!on.includes(i));
+
+const F=window.CONFIG?.FIREBASE;
+if(!F?.projectId)say('Member sign-in is not set up yet. The steps are in the README of the GitHub repo.');
+else main().catch(e=>{console.error(e);say('This page could not start. Check your internet and open it again.')});
+
+async function main(){
+  const V='https://www.gstatic.com/firebasejs/13.5.1/';
+  const[{initializeApp},A,D]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
+  const app=initializeApp(F),auth=A.getAuth(app),db=D.getFirestore(app);
+  let role='',people={},shops=[],requests=[],editing=null,sure=false;
+  const denied=e=>e?.code==='permission-denied';
+
+  // ---- sign in with Google, then ask for access ----
+  $('google').onclick=async()=>{say('');try{const g=new A.GoogleAuthProvider();g.setCustomParameters({prompt:'select_account'});await A.signInWithPopup(auth,g)}
+    catch(x){console.error(x);if(!['auth/popup-closed-by-user','auth/cancelled-popup-request'].includes(x.code))say('Sign-in did not work. Open this page in Chrome or Safari and try again.')}};
+  $('out').onclick=()=>A.signOut(auth);
+  const members=D.doc(db,'access','members'),mine=u=>D.doc(db,'requests',u.uid);
+  A.onAuthStateChanged(auth,enter);
+  async function enter(u){
+    role='';people={};shops=[];requests=[];for(const i of['list','people','reqs'])$(i).replaceChildren();
+    if(!u)return show('login');
+    $('me').textContent=u.email;
+    // Only members can read this record. Someone who can read it but is not in it is the admin.
+    try{const s=await D.getDoc(members);people=s.exists()?s.data().people:{};role=people[u.uid]?.role||'admin'}
+    catch(x){
+      if(!denied(x)){show('who');return say('Could not check your access. Check your internet and open the page again.')}
+      let has=false;try{has=(await D.getDoc(mine(u))).exists()}catch(y){console.error(y)}
+      $('fask').hidden=has;$('wait').hidden=!has;if(!has){$('aname').value=u.displayName||'';$('aphone').value=''}return show('who','ask');
+    }
+    $('me').textContent=ROLE[role]+': '+(people[u.uid]?.name||u.email);home();await Promise.all([load(),role==='admin'&&loadRequests()]);
+  }
+  $('fask').onsubmit=async e=>{e.preventDefault();const name=$('aname').value.trim(),phone=ten($('aphone').value);if(!name||!phone)return say('Enter your name and a 10-digit mobile number.');
+    $('asend').disabled=true;try{await D.setDoc(mine(auth.currentUser),{name,phone,email:auth.currentUser.email});$('fask').hidden=true;$('wait').hidden=false;say('Request sent. Tell the admin you have asked.',true)}catch(x){console.error(x);say('Request not sent. Check your internet and try again.')}$('asend').disabled=false};
+  $('check').onclick=async()=>{say('');await enter(auth.currentUser);if(!role)say('Not approved yet.')};
+  $('undo').onclick=async()=>{try{await D.deleteDoc(mine(auth.currentUser));$('wait').hidden=true;$('fask').hidden=false;say('Request cancelled.',true)}catch(x){console.error(x);say('Not cancelled. Try again.')}};
+  const home=()=>{show('who','shops',role==='admin'?'access':'');if(role==='admin'){drawPeople();drawRequests()}};
+
+  // ---- shops ----
+  async function load(){
+    try{const[a,b]=await Promise.all([D.getDocs(D.collection(db,'shops')),D.getDocs(D.collection(db,'drafts'))]);
+      shops=[...a.docs.map(d=>({...d.data(),id:d.id,ok:true})),...b.docs.map(d=>({...d.data(),id:d.id,ok:false}))].sort((x,y)=>x.name.localeCompare(y.name));drawShops()}
+    catch(x){console.error(x);say(denied(x)?'You no longer have access. Ask the admin.':'Shops could not be loaded. Check your internet and open the page again.')}
+  }
+  function drawShops(){
+    $('sc').textContent='Shops ('+shops.length+')';
+    $('list').replaceChildren(...(shops.length?shops.map(x=>{const r=el('div','row'),t=el('div'),b=el('button','btn','Edit');b.onclick=()=>open(x);
+      t.append(el('h3','',x.name),el('p','',(TYPES[x.cat]||'Other')+', '+nice(x.phone)),el('p','hint',x.ok?'On the website':'Hidden: owner has not agreed'));r.append(t,b);return r}):[el('p','','No shops yet. Add the first one.')]));
+  }
+  function open(x){editing=x;sure=false;const v=x||{cat:'bakery',whatsapp:true};
+    for(const k of[...FIELDS,'ok']){const i=$('f'+k);i.type==='checkbox'?i.checked=v[k]===true:i.value=v[k]??''}
+    $('et').textContent=x?'Edit shop':'Add a shop';$('del').hidden=!x||role==='team';$('del').textContent='Delete';$('emsg').textContent='';show('who','edit');scrollTo(0,0)}
+  $('add').onclick=()=>open(null);$('cancel').onclick=home;
+  $('tpl').onclick=()=>{const t=TPL[$('fcat').value],v=$('frates').value.trimEnd();if(!t)return $('emsg').textContent='There is no ready list for this type. Type the items yourself.';$('frates').value=(v?v+'\n':'')+t.filter(i=>!v.includes(i)).map(i=>i+': ').join('\n')};
+  $('form').onsubmit=async e=>{e.preventDefault();const bad=t=>{$('emsg').textContent=t};
+    const d=Object.fromEntries(FIELDS.map(k=>[k,$('f'+k).type==='checkbox'?$('f'+k).checked:$('f'+k).value.trim()])),ok=$('fok').checked;
+    d.phone=ten(d.phone);if(!d.name)return bad('Enter the shop name.');if(!d.phone)return bad('Enter a 10-digit phone number.');
+    if(d.map&&!d.map.startsWith('https://'))return bad('The Maps link must start with https://');if(!d.open!==!d.close)return bad('Enter both opening and closing time, or leave both blank.');
+    const n=new Date();d.ratesOn=!d.rates?'':editing?.rates===d.rates&&editing.ratesOn?editing.ratesOn:[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');
+    const id=editing?.id||crypto.randomUUID(),to=ok?'shops':'drafts';$('save').disabled=true;bad('');
+    try{const w=D.writeBatch(db);w.set(D.doc(db,to,id),d);if(editing&&editing.ok!==ok)w.delete(D.doc(db,ok?'drafts':'shops',id));await w.commit();home();say(ok?'Saved. It is now on the website.':'Saved, but hidden until the owner agrees.',true);await load()}
+    catch(x){console.error(x);bad(denied(x)?'Not saved. You no longer have access.':'Not saved. Check your internet and try again.')}
+    $('save').disabled=false};
+  $('del').onclick=async()=>{if(!sure){sure=true;return $('del').textContent='Tap again to delete'}
+    try{await D.deleteDoc(D.doc(db,editing.ok?'shops':'drafts',editing.id));home();say('Shop deleted.',true);await load()}catch(x){console.error(x);$('emsg').textContent=denied(x)?'You cannot delete shops.':'Not deleted. Try again.'}};
+
+  // ---- access, admin only ----
+  const holder=k=>Object.keys(people).find(p=>people[p].role===k);
+  async function loadRequests(){try{requests=(await D.getDocs(D.collection(db,'requests'))).docs.map(d=>({...d.data(),uid:d.id}));drawRequests()}catch(x){console.error(x);note('Requests could not be loaded. Try again.')}}
+  $('reload').onclick=async()=>{note('');await loadRequests();if(!requests.length)note('No new requests.',true)};
+  // Saves who has access. An approved request is removed in the same step.
+  async function put(next,done,uid){try{const w=D.writeBatch(db);w.set(members,{people:next});if(uid)w.delete(D.doc(db,'requests',uid));await w.commit();people=next;if(uid)requests=requests.filter(q=>q.uid!==uid);drawPeople();drawRequests();note(done,true)}
+    catch(x){console.error(x);note('Not saved. Check your internet and try again.')}}
+  // Two taps, so nobody loses access by mistake.
+  const twice=(text,ask,go,cls='')=>{let yes=false;const b=el('button','btn '+cls,text);b.type='button';b.onclick=async()=>{const q=ask();if(q&&!yes){yes=true;b.textContent=q;return}b.disabled=true;await go();b.disabled=false};return b};
+  function drawPeople(){
+    $('people').replaceChildren(...['coadmin','team'].map(k=>{
+      const id=holder(k),p=people[id],f=el('div','person'),a=el('div','acts');
+      f.append(el('h3','',ROLE[k]+': '+(p?p.name:'nobody yet')),el('p','hint',k==='coadmin'?'Can add, edit, hide and delete shops.':'Can add, edit and hide shops, but not delete them.'));
+      if(p){const other=k==='coadmin'?'team':'coadmin',o=holder(other);f.append(el('p','hint',nice(p.phone)+', '+p.email));
+        a.append(twice(o?'Swap roles':'Make '+ROLE[other].toLowerCase(),()=>o?'Tap again to swap with '+people[o].name:'',()=>{const n={...people,[id]:{...p,role:other}};if(o)n[o]={...people[o],role:k};return put(n,'Roles changed.')}),
+          twice('Remove',()=>'Tap again to remove '+p.name,()=>put(Object.fromEntries(Object.entries(people).filter(([x])=>x!==id)),p.name+' no longer has access.')));f.append(a)}
+      return f}));
+  }
+  function drawRequests(){
+    $('reqs').replaceChildren(...(requests.length?requests.map(q=>{const f=el('div','person'),a=el('div','acts');f.append(el('h3','',q.name),el('p','hint',nice(q.phone)+', '+q.email));
+      for(const k of['coadmin','team'])a.append(twice('Approve as '+ROLE[k].toLowerCase(),()=>holder(k)&&holder(k)!==q.uid?'Tap again: replaces '+people[holder(k)].name:'',()=>{
+        const n=Object.fromEntries(Object.entries(people).filter(([x,v])=>x!==q.uid&&v.role!==k));n[q.uid]={name:q.name,phone:q.phone,email:q.email,role:k};return put(n,q.name+' is now the '+ROLE[k].toLowerCase()+'.',q.uid)},'main'));
+      a.append(twice('Reject',()=>'Tap again to reject',async()=>{try{await D.deleteDoc(D.doc(db,'requests',q.uid));requests=requests.filter(x=>x.uid!==q.uid);drawRequests();note('Request rejected.',true)}catch(x){console.error(x);note('Not rejected. Try again.')}}));
+      f.append(a);return f}):[el('p','','No requests waiting.')]));
+  }
+  const note=(t,good)=>{$('amsg').textContent=t;$('amsg').classList.toggle('good',!!good)};
+}
+</script>
+</body>
+</html>

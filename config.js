@@ -1,7 +1,14 @@
-// Settings for Medipally Shops. Change only the text between the quotes.
+// Settings for Medipally Shops.
 window.CONFIG = {
-  // Link from Google Sheets: File > Share > Publish to web > CSV. Leave empty to use shops.csv.
-  SHEET_URL: "",
+  // From Firebase: Project settings > General > Your apps > SDK setup and configuration.
+  // These values are not secret. firestore.rules decides who can add or change shops.
+  // While projectId is empty, the website shows the list in shops.csv.
+  FIREBASE: {
+    apiKey: "",
+    authDomain: "",
+    projectId: "",
+    appId: ""
+  },
 
   // WhatsApp number for "Suggest a shop" and "Report a wrong number". Everyone can see it.
   OWNER_WHATSAPP: "",
